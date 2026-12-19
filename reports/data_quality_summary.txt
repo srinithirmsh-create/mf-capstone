@@ -1,0 +1,338 @@
+======================================================================
+LOADING 16 CSV FILES FROM data\raw
+======================================================================
+
+--- 1788499980509-304c1255-08_investor_transactions.csv ---
+Shape: 32778 rows x 13 columns
+Data types:
+investor_id               str
+transaction_date          str
+amfi_code               int64
+transaction_type          str
+amount_inr              int64
+state                     str
+city                      str
+city_tier                 str
+age_group                 str
+gender                    str
+annual_income_lakh    float64
+payment_mode              str
+kyc_status                str
+First 5 rows:
+  investor_id transaction_date  amfi_code transaction_type  amount_inr        state       city city_tier age_group  gender  annual_income_lakh payment_mode kyc_status
+0   INV003054       2024-01-01     119092              SIP        1834    Telangana  Hyderabad       T30       56+  Female                77.1          UPI   Verified
+1   INV002952       2024-01-01     148567       Redemption      392882       Punjab   Amritsar       B30     18-25    Male                 7.1       Cheque   Verified
+2   INV003420       2024-01-01     118636              SIP         912      Haryana  Faridabad       B30     36-45    Male                47.2      Mandate   Verified
+3   INV003436       2024-01-01     118634              SIP        1102  Maharashtra     Mumbai       T30     36-45  Female                54.4       Cheque    Pending
+4   INV004691       2024-01-01     119094          Lumpsum        8682        Delhi      Noida       T30     26-35    Male                14.5  Net Banking    Pending
+Anomalies: none found
+
+--- 1788499982117-e3d6ab98-09_portfolio_holdings.csv ---
+Shape: 322 rows x 8 columns
+Data types:
+amfi_code              int64
+stock_symbol             str
+stock_name               str
+sector                   str
+weight_pct           float64
+market_value_cr      float64
+current_price_inr    float64
+portfolio_date           str
+First 5 rows:
+   amfi_code stock_symbol                stock_name       sector  weight_pct  market_value_cr  current_price_inr portfolio_date
+0     119551    POWERGRID    Power Grid Corporation    Utilities       13.85           737.09            6011.08     2025-12-31
+1     119551     HDFCBANK             HDFC Bank Ltd      Banking       11.19            88.97            1074.65     2025-12-31
+2     119551       GRASIM     Grasim Industries Ltd  Diversified        9.90           208.45            5964.59     2025-12-31
+3     119551      DRREDDY  Dr. Reddy's Laboratories       Pharma        4.76           161.32            3748.82     2025-12-31
+4     119551   ASIANPAINT          Asian Paints Ltd       Paints       10.25           725.90            1321.45     2025-12-31
+Anomalies: none found
+
+--- 1788499982615-f9647ab2-10_benchmark_indices.csv ---
+Shape: 8050 rows x 3 columns
+Data types:
+date               str
+index_name         str
+close_value    float64
+First 5 rows:
+         date index_name  close_value
+0  2022-01-03    NIFTY50     17492.79
+1  2022-01-04    NIFTY50     17689.64
+2  2022-01-05    NIFTY50     17835.05
+3  2022-01-06    NIFTY50     17878.51
+4  2022-01-07    NIFTY50     17759.15
+Anomalies: none found
+
+--- 1788499983024-b042c300-01_fund_master.csv ---
+Shape: 40 rows x 15 columns
+Data types:
+amfi_code               int64
+fund_house                str
+scheme_name               str
+category                  str
+sub_category              str
+plan                      str
+launch_date               str
+benchmark                 str
+expense_ratio_pct     float64
+exit_load_pct         float64
+min_sip_amount          int64
+min_lumpsum_amount      int64
+fund_manager              str
+risk_category             str
+sebi_category_code        str
+First 5 rows:
+   amfi_code       fund_house                                   scheme_name category sub_category     plan launch_date                  benchmark  expense_ratio_pct  exit_load_pct  min_sip_amount  min_lumpsum_amount   fund_manager risk_category sebi_category_code
+0     119551  SBI Mutual Fund     SBI Bluechip Fund - Regular Plan - Growth   Equity    Large Cap  Regular  2006-02-14              NIFTY 100 TRI               1.54            1.0             500                1000  Sohini Andani      Moderate               EC01
+1     119552  SBI Mutual Fund      SBI Bluechip Fund - Direct Plan - Growth   Equity    Large Cap   Direct  2013-01-01              NIFTY 100 TRI               0.66            1.0             500                1000  Sohini Andani      Moderate               EC01
+2     119598  SBI Mutual Fund    SBI Small Cap Fund - Regular Plan - Growth   Equity    Small Cap  Regular  2009-09-09       BSE 250 SmallCap TRI               1.43            1.0             500                1000  R. Srinivasan     Very High               EC03
+3     119599  SBI Mutual Fund     SBI Small Cap Fund - Direct Plan - Growth   Equity    Small Cap   Direct  2013-01-01       BSE 250 SmallCap TRI               0.72            1.0             500                1000  R. Srinivasan     Very High               EC03
+4     119120  SBI Mutual Fund  SBI Magnum Gilt Fund - Regular Plan - Growth     Debt         Gilt  Regular  2000-12-30  CRISIL Dynamic Gilt Index               0.77            0.0             500                1000   Dinesh Ahuja           Low               DC02
+Anomalies: none found
+
+--- 1788499983331-4389156d-02_nav_history.csv ---
+Shape: 46000 rows x 3 columns
+Data types:
+amfi_code      int64
+date             str
+nav          float64
+First 5 rows:
+   amfi_code        date      nav
+0     119551  2022-01-03  54.3856
+1     119551  2022-01-04  54.3474
+2     119551  2022-01-05  54.6869
+3     119551  2022-01-06  55.4550
+4     119551  2022-01-07  55.3692
+Anomalies: none found
+
+--- 1788499984134-b0cbf625-03_aum_by_fund_house.csv ---
+Shape: 90 rows x 5 columns
+Data types:
+date                  str
+fund_house            str
+aum_lakh_crore    float64
+aum_crore           int64
+num_schemes         int64
+First 5 rows:
+         date           fund_house  aum_lakh_crore  aum_crore  num_schemes
+0  2022-03-31      SBI Mutual Fund            6.05     605000          186
+1  2022-03-31  ICICI Prudential MF            4.65     465000          216
+2  2022-03-31     HDFC Mutual Fund            4.35     435000          195
+3  2022-03-31      Nippon India MF            2.70     270000          177
+4  2022-03-31    Kotak Mahindra MF            2.70     270000          168
+Anomalies: none found
+
+--- 1788499984405-d702a6c6-04_monthly_sip_inflows.csv ---
+Shape: 48 rows x 6 columns
+Data types:
+month                            str
+sip_inflow_crore               int64
+active_sip_accounts_crore    float64
+new_sip_accounts_lakh        float64
+sip_aum_lakh_crore           float64
+yoy_growth_pct               float64
+First 5 rows:
+     month  sip_inflow_crore  active_sip_accounts_crore  new_sip_accounts_lakh  sip_aum_lakh_crore  yoy_growth_pct
+0  2022-01             11517                       4.91                   9.10                4.80             NaN
+1  2022-02             11438                       4.93                   8.20                4.85             NaN
+2  2022-03             12328                       5.09                  10.50                5.01             NaN
+3  2022-04             11863                       5.48                   9.52                5.12             NaN
+4  2022-05             12286                       5.55                   8.10                5.15             NaN
+Anomalies: missing values -> yoy_growth_pct: 12
+
+--- 1788499984721-4b860901-05_category_inflows.csv ---
+Shape: 144 rows x 3 columns
+Data types:
+month                   str
+category                str
+net_inflow_crore    float64
+First 5 rows:
+     month         category  net_inflow_crore
+0  2024-04        Large Cap            2413.0
+1  2024-04          Mid Cap            3897.0
+2  2024-04        Small Cap            3533.0
+3  2024-04        Flexi Cap            4947.0
+4  2024-04  Large & Mid Cap            4214.0
+Anomalies: none found
+
+--- 1788499985420-bb134abf-07_scheme_performance.csv ---
+Shape: 40 rows x 19 columns
+Data types:
+amfi_code               int64
+scheme_name               str
+fund_house                str
+category                  str
+plan                      str
+return_1yr_pct        float64
+return_3yr_pct        float64
+return_5yr_pct        float64
+benchmark_3yr_pct     float64
+alpha                 float64
+beta                  float64
+sharpe_ratio          float64
+sortino_ratio         float64
+std_dev_ann_pct       float64
+max_drawdown_pct      float64
+aum_crore               int64
+expense_ratio_pct     float64
+morningstar_rating      int64
+risk_grade                str
+First 5 rows:
+   amfi_code                                   scheme_name       fund_house   category     plan  return_1yr_pct  return_3yr_pct  return_5yr_pct  benchmark_3yr_pct  alpha  beta  sharpe_ratio  sortino_ratio  std_dev_ann_pct  max_drawdown_pct  aum_crore  expense_ratio_pct  morningstar_rating risk_grade
+0     119551     SBI Bluechip Fund - Regular Plan - Growth  SBI Mutual Fund  Large Cap  Regular           12.42           12.36           14.45              11.49   0.87  0.89          0.88           1.29             14.0            -21.70      14288               1.54                   4   Moderate
+1     119552      SBI Bluechip Fund - Direct Plan - Growth  SBI Mutual Fund  Large Cap   Direct           15.25           11.30           14.23               9.52   1.78  0.87          0.81           1.29             14.0            -24.43       1231               0.66                   3   Moderate
+2     119598    SBI Small Cap Fund - Regular Plan - Growth  SBI Mutual Fund  Small Cap  Regular           24.56           23.39           20.67              22.16   1.23  0.89          0.94           1.35             25.0            -13.35      19259               1.43                   5  Very High
+3     119599     SBI Small Cap Fund - Direct Plan - Growth  SBI Mutual Fund  Small Cap   Direct           20.59           23.14           21.82              22.01   1.13  1.04          0.93           1.67             25.0            -24.78      36061               0.72                   4  Very High
+4     119120  SBI Magnum Gilt Fund - Regular Plan - Growth  SBI Mutual Fund       Gilt  Regular            5.34            6.07            5.43               4.47   1.60  0.22          1.52           2.11              4.0             -2.30      24101               0.77                   5        Low
+Anomalies: none found
+
+--- live_nav_118632.csv ---
+Shape: 3436 rows x 6 columns
+Data types:
+date                   str
+nav                float64
+scheme_code          int64
+scheme_name            str
+fund_house             str
+scheme_category        str
+First 5 rows:
+         date      nav  scheme_code                                                scheme_name                fund_house                 scheme_category
+0  2013-01-02  14.6967       118632  Nippon India Large Cap Fund - Direct Plan - Growth Option  Nippon India Mutual Fund  Equity Scheme - Large Cap Fund
+1  2013-01-03  14.7305       118632  Nippon India Large Cap Fund - Direct Plan - Growth Option  Nippon India Mutual Fund  Equity Scheme - Large Cap Fund
+2  2013-01-04  14.8037       118632  Nippon India Large Cap Fund - Direct Plan - Growth Option  Nippon India Mutual Fund  Equity Scheme - Large Cap Fund
+3  2013-01-07  14.7718       118632  Nippon India Large Cap Fund - Direct Plan - Growth Option  Nippon India Mutual Fund  Equity Scheme - Large Cap Fund
+4  2013-01-08  14.7197       118632  Nippon India Large Cap Fund - Direct Plan - Growth Option  Nippon India Mutual Fund  Equity Scheme - Large Cap Fund
+Anomalies: none found
+
+--- live_nav_119018.csv ---
+Shape: 3437 rows x 6 columns
+Data types:
+date                   str
+nav                float64
+scheme_code          int64
+scheme_name            str
+fund_house             str
+scheme_category        str
+First 5 rows:
+         date      nav  scheme_code                                        scheme_name        fund_house                 scheme_category
+0  2013-01-01  228.943       119018  HDFC Large Cap Fund - Direct Plan - Growth Option  HDFC Mutual Fund  Equity Scheme - Large Cap Fund
+1  2013-01-02  231.032       119018  HDFC Large Cap Fund - Direct Plan - Growth Option  HDFC Mutual Fund  Equity Scheme - Large Cap Fund
+2  2013-01-03  231.435       119018  HDFC Large Cap Fund - Direct Plan - Growth Option  HDFC Mutual Fund  Equity Scheme - Large Cap Fund
+3  2013-01-04  232.035       119018  HDFC Large Cap Fund - Direct Plan - Growth Option  HDFC Mutual Fund  Equity Scheme - Large Cap Fund
+4  2013-01-07  231.066       119018  HDFC Large Cap Fund - Direct Plan - Growth Option  HDFC Mutual Fund  Equity Scheme - Large Cap Fund
+Anomalies: none found
+
+--- live_nav_119598.csv ---
+Shape: 3446 rows x 6 columns
+Data types:
+date                   str
+nav                float64
+scheme_code          int64
+scheme_name            str
+fund_house             str
+scheme_category        str
+First 5 rows:
+         date    nav  scheme_code                                scheme_name       fund_house                 scheme_category
+0  2013-01-02  16.83       119598  SBI Large Cap Fund - Direct Plan - Growth  SBI Mutual Fund  Equity Scheme - Large Cap Fund
+1  2013-01-03  16.86       119598  SBI Large Cap Fund - Direct Plan - Growth  SBI Mutual Fund  Equity Scheme - Large Cap Fund
+2  2013-01-04  16.88       119598  SBI Large Cap Fund - Direct Plan - Growth  SBI Mutual Fund  Equity Scheme - Large Cap Fund
+3  2013-01-07  16.80       119598  SBI Large Cap Fund - Direct Plan - Growth  SBI Mutual Fund  Equity Scheme - Large Cap Fund
+4  2013-01-08  16.84       119598  SBI Large Cap Fund - Direct Plan - Growth  SBI Mutual Fund  Equity Scheme - Large Cap Fund
+Anomalies: none found
+
+--- live_nav_120152.csv ---
+Shape: 3435 rows x 6 columns
+Data types:
+date                   str
+nav                float64
+scheme_code          int64
+scheme_name            str
+fund_house             str
+scheme_category        str
+First 5 rows:
+         date      nav  scheme_code                                  scheme_name                  fund_house                 scheme_category
+0  2013-01-02  111.733       120152  Kotak Large Cap Fund - Direct Plan - Growth  Kotak Mahindra Mutual Fund  Equity Scheme - Large Cap Fund
+1  2013-01-03  112.130       120152  Kotak Large Cap Fund - Direct Plan - Growth  Kotak Mahindra Mutual Fund  Equity Scheme - Large Cap Fund
+2  2013-01-04  112.702       120152  Kotak Large Cap Fund - Direct Plan - Growth  Kotak Mahindra Mutual Fund  Equity Scheme - Large Cap Fund
+3  2013-01-07  112.718       120152  Kotak Large Cap Fund - Direct Plan - Growth  Kotak Mahindra Mutual Fund  Equity Scheme - Large Cap Fund
+4  2013-01-08  112.841       120152  Kotak Large Cap Fund - Direct Plan - Growth  Kotak Mahindra Mutual Fund  Equity Scheme - Large Cap Fund
+Anomalies: none found
+
+--- live_nav_120465.csv ---
+Shape: 3445 rows x 6 columns
+Data types:
+date                   str
+nav                float64
+scheme_code          int64
+scheme_name            str
+fund_house             str
+scheme_category        str
+First 5 rows:
+         date    nav  scheme_code                                        scheme_name        fund_house                  scheme_category
+0  2013-01-02  12.28       120465  Axis Large Cap Fund - Direct Plan - Growth Option  Axis Mutual Fund  Equity Schemes - Large Cap Fund
+1  2013-01-03  12.32       120465  Axis Large Cap Fund - Direct Plan - Growth Option  Axis Mutual Fund  Equity Schemes - Large Cap Fund
+2  2013-01-04  12.35       120465  Axis Large Cap Fund - Direct Plan - Growth Option  Axis Mutual Fund  Equity Schemes - Large Cap Fund
+3  2013-01-07  12.28       120465  Axis Large Cap Fund - Direct Plan - Growth Option  Axis Mutual Fund  Equity Schemes - Large Cap Fund
+4  2013-01-08  12.34       120465  Axis Large Cap Fund - Direct Plan - Growth Option  Axis Mutual Fund  Equity Schemes - Large Cap Fund
+Anomalies: none found
+
+--- live_nav_120586.csv ---
+Shape: 3436 rows x 6 columns
+Data types:
+date                   str
+nav                float64
+scheme_code          int64
+scheme_name            str
+fund_house             str
+scheme_category        str
+First 5 rows:
+         date    nav  scheme_code                                                                       scheme_name                    fund_house                 scheme_category
+0  2013-01-02  18.66       120586  ICICI Prudential Large Cap Fund (erstwhile Bluechip Fund) - Direct Plan - Growth  ICICI Prudential Mutual Fund  Equity Scheme - Large Cap Fund
+1  2013-01-03  18.73       120586  ICICI Prudential Large Cap Fund (erstwhile Bluechip Fund) - Direct Plan - Growth  ICICI Prudential Mutual Fund  Equity Scheme - Large Cap Fund
+2  2013-01-04  18.76       120586  ICICI Prudential Large Cap Fund (erstwhile Bluechip Fund) - Direct Plan - Growth  ICICI Prudential Mutual Fund  Equity Scheme - Large Cap Fund
+3  2013-01-07  18.72       120586  ICICI Prudential Large Cap Fund (erstwhile Bluechip Fund) - Direct Plan - Growth  ICICI Prudential Mutual Fund  Equity Scheme - Large Cap Fund
+4  2013-01-08  18.76       120586  ICICI Prudential Large Cap Fund (erstwhile Bluechip Fund) - Direct Plan - Growth  ICICI Prudential Mutual Fund  Equity Scheme - Large Cap Fund
+Anomalies: none found
+
+--- live_nav_all_schemes.csv ---
+Shape: 20635 rows x 6 columns
+Data types:
+date                   str
+nav                float64
+scheme_code          int64
+scheme_name            str
+fund_house             str
+scheme_category        str
+First 5 rows:
+         date      nav  scheme_code                                        scheme_name        fund_house                 scheme_category
+0  2013-01-01  228.943       119018  HDFC Large Cap Fund - Direct Plan - Growth Option  HDFC Mutual Fund  Equity Scheme - Large Cap Fund
+1  2013-01-02  231.032       119018  HDFC Large Cap Fund - Direct Plan - Growth Option  HDFC Mutual Fund  Equity Scheme - Large Cap Fund
+2  2013-01-03  231.435       119018  HDFC Large Cap Fund - Direct Plan - Growth Option  HDFC Mutual Fund  Equity Scheme - Large Cap Fund
+3  2013-01-04  232.035       119018  HDFC Large Cap Fund - Direct Plan - Growth Option  HDFC Mutual Fund  Equity Scheme - Large Cap Fund
+4  2013-01-07  231.066       119018  HDFC Large Cap Fund - Direct Plan - Growth Option  HDFC Mutual Fund  Equity Scheme - Large Cap Fund
+Anomalies: none found
+
+======================================================================
+FUND MASTER EXPLORATION
+======================================================================
+Using file: 1788499983024-b042c300-01_fund_master.csv
+
+Fund houses (fund_house) - 10 unique:
+Aditya Birla Sun Life MF, Axis Mutual Fund, DSP Mutual Fund, HDFC Mutual Fund, ICICI Prudential MF, Kotak Mahindra MF, Mirae Asset MF, Nippon India MF, SBI Mutual Fund, UTI Mutual Fund
+
+Categories (category) - 2 unique:
+Debt, Equity
+
+Sub-categories (sub_category) - 12 unique:
+ELSS, Flexi Cap, Gilt, Index, Index/ETF, Large & Mid Cap, Large Cap, Liquid, Mid Cap, Short Duration, Small Cap, Value
+
+Risk grades (risk_category) - 5 unique:
+High, Low, Moderate, Moderately High, Very High
+
+======================================================================
+AMFI CODE VALIDATION
+======================================================================
+Codes in fund master (amfi_code): 40
+Codes in NAV history (amfi_code): 40
+Master codes missing from NAV history: 0
+NAV codes not in master (orphans): 0
+RESULT: PASS - every master code has NAV data
