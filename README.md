@@ -1,73 +1,57 @@
-# Capstone Project I – Mutual Fund Analytics
+# Capstone Project I – Mutual Fund Analytics (Bluestock Fintech)
 
-Day 1: Project Setup + Data Ingestion (ETL)
+End-to-end analytics on Indian mutual fund data: ETL pipeline → SQLite star schema → analysis notebooks → Power BI dashboard.
 
 ## Folder structure
 ```
 mf_capstone/
-├── data/raw/          <- original CSVs (the 10 given datasets + live NAV downloads)
-├── data/processed/    <- cleaned data (Day 2 onwards)
-├── notebooks/         <- Jupyter notebooks for exploration
-├── sql/               <- SQL scripts
-├── dashboard/         <- dashboard files
-├── reports/           <- data quality summary and other reports
-├── data_ingestion.py  <- loads and checks all CSVs, validates AMFI codes
-├── live_nav_fetch.py  <- downloads live NAV from mfapi.in
-└── requirements.txt   <- Python libraries needed
+├── data/
+│   ├── raw/          ← original Bluestock CSVs (not on GitHub – NDA)
+│   ├── processed/    ← cleaned CSVs written by the ETL pipeline
+│   └── db/           ← bluestock_mf.db (SQLite, rebuilt by the pipeline)
+├── notebooks/
+│   └── 05_advanced_analytics.ipynb
+├── scripts/
+│   ├── etl_pipeline.py     ← extract, clean, load into SQLite, verify row counts
+│   ├── run_queries.py      ← runs the 10 queries in sql/queries.sql
+│   ├── data_ingestion.py   ← Day 1: profile raw files, validate AMFI codes
+│   ├── live_nav_fetch.py   ← live NAV from mfapi.in
+│   └── recommender.py      ← risk appetite → top 3 funds by Sharpe ratio
+├── sql/
+│   ├── schema.sql          ← star schema (dim_fund, dim_date, fact_nav, fact_transactions, ...)
+│   └── queries.sql         ← 10 analytical queries
+├── dashboard/              ← bluestock_mf.pbix
+├── reports/                ← CSV reports, charts, final report
+├── data_dictionary.md      ← every table and column explained
+└── requirements.txt
 ```
 
-## Step-by-step (Windows)
-
-**0. Install once:** Python 3.10+ from python.org (tick "Add Python to PATH"),
-Git from git-scm.com, and VS Code (optional, recommended).
-
-**1. Open a terminal in the project folder**
-Unzip `mf_capstone`, open the folder in VS Code, then press Ctrl + ` to open the terminal.
-
-**2. Create a virtual environment and install libraries**
+## How to run (Windows, from the project folder)
 ```
 python -m venv venv
 venv\Scripts\activate
 pip install -r requirements.txt
-```
-You should now see `(venv)` at the start of the terminal line.
 
-**3. Add the 10 datasets**
-Copy the 10 CSV files from the Bluestock portal (Project → Documents) into `data/raw/`.
-
-**4. Run the scripts**
+python scripts/etl_pipeline.py        # builds data/processed/*.csv and data/db/bluestock_mf.db
+python scripts/run_queries.py         # runs the 10 SQL queries
+python scripts/recommender.py High    # fund recommendations (Low / Moderate / High)
 ```
-python data_ingestion.py
-python live_nav_fetch.py
-```
-- `data_ingestion.py` prints shape, dtypes and head() for every CSV, lists anomalies,
-  shows unique fund houses, categories, sub-categories and risk grades, and checks that every
-  AMFI code in fund_master exists in nav_history. It saves everything to
-  `reports/data_quality_summary.txt`.
-- `live_nav_fetch.py` downloads NAV history for the 6 large-cap funds and saves it as CSV in `data/raw/`.
+Put the Bluestock CSV files in `data/raw/` first. Files are matched by name (e.g. `*nav_history*.csv`), so the numeric prefixes don't matter.
 
-**5. Push to GitHub**
-1. On github.com, create a new **empty** repository called `mf-capstone`. Don't add a README.
-2. In the terminal:
-```
-git init
-git add .
-git commit -m "Day 1: Data ingestion complete"
-git branch -M main
-git remote add origin https://github.com/<your-username>/mf-capstone.git
-git push -u origin main
-```
-The first time you run `git commit`, set your name and email:
-`git config --global user.name "Srinithi V"` and `git config --global user.email "you@example.com"`.
+## Database (star schema)
+| Table | Description |
+|---|---|
+| `dim_fund` | 40 schemes – fund house, category, plan, expense ratio, risk grade |
+| `dim_date` | calendar with year, quarter, month, Indian fiscal year |
+| `fact_nav` | daily NAV + daily return (46,000 rows) |
+| `fact_transactions` | investor SIP / lumpsum / redemption transactions (32,778 rows) |
+| `fact_performance` | returns, Sharpe, beta, alpha, AUM per scheme |
+| `fact_aum` | quarter-end AUM by fund house |
+| `fact_holdings`, `fact_benchmark`, `fact_sip_inflows`, `fact_category_inflows` | supporting tables |
 
-**6. Submit:** paste the GitHub repo link on the Bluestock task / Submission page.
+See `data_dictionary.md` for every column.
 
-## Things worth knowing (for your write-up)
-- **NAV (Net Asset Value):** the price of one unit of a mutual fund, published every business day.
-- **AMFI code / scheme code:** a unique number that AMFI (Association of Mutual Funds in India)
-  gives each scheme *and plan*. The same fund has different codes for Direct/Regular and Growth/IDCW.
-- **Direct plan:** bought straight from the AMC, with no distributor commission, so it has a lower expense ratio than the Regular plan.
-- **Scheme code correction:** 5 of the 6 codes in the task brief return different funds on mfapi.in
-  (e.g. 125497 is SBI Small Cap). "Bluechip"/"Top 100" funds were renamed "Large Cap" after SEBI's
-  categorisation rules, so the script uses the correct current codes. Mention this in your report.
-  It shows you validated the data.
+## Notes
+- Units are in column names: `_inr`, `_crore`, `_lakh_crore`, `_pct`.
+- The scheme codes in the provided datasets are consistent with each other. On the live mfapi.in API, codes 125497, 119551, 120503, 119092 and 120841 return different funds, so `live_nav_fetch.py` uses the current Large Cap codes (119018, 119598, 120586, 118632, 120465, 120152).
+- Dataset 06 was not part of the downloaded files.

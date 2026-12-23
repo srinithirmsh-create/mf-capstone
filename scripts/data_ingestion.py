@@ -7,14 +7,15 @@ Day 1 - Data Ingestion
 4. Validates AMFI codes: every code in fund_master must exist in nav_history.
 5. Writes a data quality summary to reports/data_quality_summary.txt
 
-Run from the project folder:   python data_ingestion.py
+Run from the project folder:   python scripts/data_ingestion.py
 """
 
 from pathlib import Path
 import pandas as pd
 
-RAW_DIR = Path("data/raw")
-REPORT_DIR = Path("reports")
+ROOT = Path(__file__).resolve().parent.parent      # project folder
+RAW_DIR = ROOT / "data" / "raw"
+REPORT_DIR = ROOT / "reports"
 REPORT_DIR.mkdir(exist_ok=True)
 
 summary_lines = []          # everything we want in the final report

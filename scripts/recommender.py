@@ -9,9 +9,9 @@ Sharpe ratio is computed from daily NAV returns in nav_history:
 Risk-free rate = 6.5% a year (roughly the Indian 91-day T-bill yield).
 
 Run from the project folder:
-    python recommender.py              -> asks you for a risk appetite
-    python recommender.py High         -> recommends straight away
-    python recommender.py all          -> prints the table for all three appetites
+    python scripts/recommender.py              -> asks you for a risk appetite
+    python scripts/recommender.py High         -> recommends straight away
+    python scripts/recommender.py all          -> prints the table for all three appetites
 """
 
 import sys
@@ -31,12 +31,15 @@ APPETITE_TO_GRADES = {
 }
 
 
+ROOT = Path(__file__).resolve().parent.parent      # project folder (scripts/ is one level down)
+
+
 def find_raw_dir():
-    """Works whether this is run from the project folder or from notebooks/."""
-    for p in [Path("data/raw"), Path("../data/raw")]:
-        if p.exists():
-            return p
-    raise SystemExit("Could not find data/raw - run this from the project folder.")
+    """data/raw inside the project folder, wherever the script is run from."""
+    raw = ROOT / "data" / "raw"
+    if not raw.exists():
+        raise SystemExit(f"Could not find {raw}")
+    return raw
 
 
 def load_csv(raw_dir, keyword):

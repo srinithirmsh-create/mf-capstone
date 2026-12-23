@@ -3,4 +3,10 @@ __pycache__/
 .ipynb_checkpoints/
 *.pyc
 .DS_Store
+
+# Data is Bluestock-provided (NDA) - keep it off GitHub
 data/raw/*.csv
+data/processed/*.csv
+
+# Database files are rebuilt by scripts/etl_pipeline.py - share sql/schema.sql instead
+*.db

@@ -5,7 +5,7 @@ Calls https://api.mfapi.in/mf/<scheme_code> for each scheme,
 turns the JSON into a table and saves one raw CSV per scheme
 plus one combined file in data/raw/.
 
-Run from the project folder:   python live_nav_fetch.py
+Run from the project folder:   python scripts/live_nav_fetch.py
 """
 
 from pathlib import Path
@@ -13,7 +13,8 @@ import time
 import requests
 import pandas as pd
 
-RAW_DIR = Path("data/raw")
+ROOT = Path(__file__).resolve().parent.parent      # project folder
+RAW_DIR = ROOT / "data" / "raw"
 RAW_DIR.mkdir(parents=True, exist_ok=True)
 
 # NOTE: the codes given in the task (125497, 119551, 120503, 119092, 120841) return
