@@ -10,10 +10,12 @@ mf_capstone/
 │   ├── processed/    ← cleaned CSVs written by the ETL pipeline
 │   └── db/           ← bluestock_mf.db (SQLite, rebuilt by the pipeline)
 ├── notebooks/
+│   ├── 04_performance_analytics.ipynb
 │   └── 05_advanced_analytics.ipynb
 ├── scripts/
 │   ├── etl_pipeline.py     ← extract, clean, load into SQLite, verify row counts
 │   ├── run_queries.py      ← runs the 10 queries in sql/queries.sql
+│   ├── compute_metrics.py  ← CAGR, Sharpe, Sortino, alpha/beta, drawdown, fund scorecard
 │   ├── data_ingestion.py   ← Day 1: profile raw files, validate AMFI codes
 │   ├── live_nav_fetch.py   ← live NAV from mfapi.in
 │   └── recommender.py      ← risk appetite → top 3 funds by Sharpe ratio
@@ -34,6 +36,7 @@ pip install -r requirements.txt
 
 python scripts/etl_pipeline.py        # builds data/processed/*.csv and data/db/bluestock_mf.db
 python scripts/run_queries.py         # runs the 10 SQL queries
+python scripts/compute_metrics.py     # reports/fund_scorecard.csv + reports/alpha_beta.csv
 python scripts/recommender.py High    # fund recommendations (Low / Moderate / High)
 ```
 Put the Bluestock CSV files in `data/raw/` first. Files are matched by name (e.g. `*nav_history*.csv`), so the numeric prefixes don't matter.
